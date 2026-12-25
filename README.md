@@ -3,8 +3,11 @@
 Notebooks for Kaggle's [Housing Prices Competition for Kaggle Learn Users](https://www.kaggle.com/competitions/home-data-for-ml-course): predict the sale price of 1,459 homes in Ames, Iowa, from 79 features.
 
 - `01-housing-eda.ipynb`: charts of the price, missing values, the features most related to price, a check that the test homes look like the training homes, and a first baseline score
+- `02-housing-features.ipynb`: fills the blanks, turns the ratings into numbers, adds the categories and new features, and tests the target, the two outliers and an average of GB and Ridge; writes four submission files
 
-Submissions are scored on the root-mean-squared error of the log of the price (according to the competition description), so the models predict log(SalePrice).
+The submission files are saved in `submissions/`, which isn't included in this repository.
+
+Submissions are scored on the **mean absolute error** in dollars (lower is better). The competition description says log RMSE, but Kaggle's sample submission scored 59,347, which can only be dollars. The models predict log(SalePrice), which suits skewed prices, and are judged on the error in dollars.
 
 ## Setup (Windows, Python 3.13)
 
