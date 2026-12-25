@@ -1,0 +1,21 @@
+# Data and generated files (download the data from Kaggle)
+*.csv
+*.zip
+
+# Virtual environments
+venv/
+.venv/
+dl/
+
+# Jupyter and Python internals
+.ipynb_checkpoints/
+.jupyter/
+.jupyter_ystore.db
+__pycache__/
+
+# Local launch scripts and secrets
+*.bat
+.env
+
+# Extracted competition data
+data/
