@@ -8,7 +8,13 @@ Notebooks for Kaggle's [Housing Prices Competition for Kaggle Learn Users](https
 - `04-housing-hgb-kernels.ipynb`: HistGradientBoosting and Kernel Ridge, error correlations, and a weighted average of several models checked with nested cross-validation
 - `05-housing-tuning.ipynb`: drops near-constant and unused features, tunes gradient boosting with nested cross-validation, and finds the best weighted average
 - `06-housing-gb-selection.ipynb`: tunes gradient boosting on only its top 100 or top 50 columns, to make tuning faster, and averages it with SVR
-- `07-housing-svr-features.ipynb`: tests smaller or cleaner column sets for SVR, one at a time (target encoding, unscaled yes/no columns)
+- `07-housing-svr-features.ipynb`: tests smaller or cleaner column sets for SVR, one at a time (target encoding, unscaled yes/no columns, near-duplicate columns, scikit-learn's feature selectors)
+- `08-housing-new-features.ipynb`: tests five new combined features (neighborhood price level, relative size, quality × total area, a quality sum); none helps
+- `09-housing-gb-search.ipynb`: a 36-setting search for gradient boosting's settings, the best single model so far
+- `10-housing-svr-tuning.ipynb`: a 120-setting search for SVR's settings; it finds the same settings as before
+- `11-housing-hgb-tuning.ipynb`: a 36-setting search for HistGradientBoosting (not yet run: the first attempt timed out)
+- `12-housing-svr-four-features.ipynb`: SVR with the four strongest new features from `08`; the two neighbourhood rates help (−$103, 14 of 15 splits)
+- `13-housing-svr-location.ipynb`: two more location features for SVR (price of the most similar homes, a neighbourhood premium); both make it worse
 
 ## Results so far
 
@@ -16,9 +22,11 @@ Cross-validation error in dollars, on the same 15 splits (the two odd training h
 
 | Model | Error | Notebook |
 |---|---|---|
-| 40% tuned GB (top 100 columns) + 60% SVR (near-constant columns dropped), nested check | $13,237 | 06 |
-| SVR, near-constant columns dropped | $13,990 | 05 |
-| GB, tuned | $14,123 | 05 |
+| 50% tuned GB (36-setting search) + 50% SVR (near-constant columns dropped), nested check | $13,125 | 09 |
+| GB, 36-setting search on its top 100 columns | $13,629 | 09 |
+| SVR, near-constant columns dropped, plus the two neighbourhood rates | $13,887 | 12 |
+| SVR, near-constant columns dropped | $13,935–13,990 | 05, 10 |
+| GB, 12-setting search | $14,123 | 05 |
 | GB, untuned | $14,433 | 02 |
 | Kaggle's sample submission (Kaggle score) | $59,347 | |
 
